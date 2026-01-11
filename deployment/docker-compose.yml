@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  sales-api:
+    build:
+      context: ../
+      dockerfile: deployment/api.dockerfile
+    container_name: sales-api
+    ports:
+      - "5000:5000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    volumes:
+      - ../model:/app/model
+    networks:
+      - ai-network
+
+  sales-dashboard:
+    build:
+      context: ../
+      dockerfile: deployment/dashboard.dockerfile
+    container_name: sales-dashboard
+    ports:
+      - "8501:8501"
+    environment:
+      - API_URL=http://sales-api:5000
+    depends_on:
+      - sales-api
+    networks:
+      - ai-network
+
+networks:
+  ai-network:
+    driver: bridge
