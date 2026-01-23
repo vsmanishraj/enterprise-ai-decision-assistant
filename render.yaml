@@ -8,7 +8,6 @@ services:
     dockerContext: .
     dockerfilePath: deployment/api.dockerfile
     plan: free
-    region: oregon 
     numInstances: 1
     healthCheckPath: /health
     envVars:
@@ -24,7 +23,6 @@ services:
     dockerContext: .
     dockerfilePath: deployment/dashboard.dockerfile
     plan: free
-    region: oregon
     numInstances: 1
     envVars:
       - key: API_URL
