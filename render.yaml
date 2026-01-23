@@ -1,0 +1,37 @@
+services:
+  # ------------------------------------
+  # 1. Sales API (Backend)
+  # ------------------------------------
+  - type: web
+    name: sales-api
+    runtime: docker
+    dockerContext: .
+    dockerfilePath: deployment/api.dockerfile
+    plan: free
+    region: oregon 
+    numInstances: 1
+    healthCheckPath: /health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false # User must provide this in Render Dashboard
+
+  # ------------------------------------
+  # 2. Sales Dashboard (Frontend)
+  # ------------------------------------
+  - type: web
+    name: sales-dashboard
+    runtime: docker
+    dockerContext: .
+    dockerfilePath: deployment/dashboard.dockerfile
+    plan: free
+    region: oregon
+    numInstances: 1
+    envVars:
+      - key: API_URL
+        fromService:
+          type: web
+          name: sales-api
+          envVarKey: RENDER_EXTERNAL_URL # Or usage of internal URL if available, but linking usually simplest via public URL or internal host env var
+      - key: PORT
+        value: 8501
+    startCommand: "streamlit run dashboard/dashboard.py --server.port 8501 --server.address 0.0.0.0"
