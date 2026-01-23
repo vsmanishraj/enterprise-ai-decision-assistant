@@ -34,4 +34,3 @@ services:
           envVarKey: RENDER_EXTERNAL_URL # Or usage of internal URL if available, but linking usually simplest via public URL or internal host env var
       - key: PORT
         value: 8501
-    startCommand: "streamlit run dashboard/dashboard.py --server.port 8501 --server.address 0.0.0.0"
